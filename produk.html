@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laci produk | Gudang Rakit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="produk">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Gudang Rakit</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="index.html" >Ringkasan</a>
+        <a href="produk.html" aria-current="page">Laci produk</a>
+        <a href="kasir.html" >Kasir</a>
+        <a href="riwayat.html" >Riwayat</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-intro">
+      <h1>Laci produk</h1>
+      <p>Setiap produk punya satu laci. Isi segmen menunjukkan sisa stok, dan warnanya berubah saat stok menipis.</p>
+    </section>
+
+    <div class="two-col wide-left">
+      <section>
+        <div class="toolbar">
+          <label class="sr-only" for="cari">Cari produk</label>
+          <input type="search" id="cari" placeholder="Cari nama produk...">
+          <label class="sr-only" for="filterKategori">Filter kategori</label>
+          <select id="filterKategori"></select>
+        </div>
+        <div class="rak" id="rak"></div>
+        <p class="kosong" id="kosongCari" hidden>Tidak ada produk yang cocok dengan pencarian.</p>
+      </section>
+
+      <aside class="panel">
+        <h2 id="judulForm">Tambah produk</h2>
+        <form id="formProduk" novalidate>
+          <input type="hidden" id="idProduk">
+          <div class="field">
+            <label for="nama">Nama produk</label>
+            <input type="text" id="nama" placeholder="Contoh: SSD NVMe 512GB">
+            <span class="error" id="err-nama"></span>
+          </div>
+          <div class="field">
+            <label for="kategori">Kategori</label>
+            <select id="kategori"></select>
+            <span class="error" id="err-kategori"></span>
+          </div>
+          <div class="field">
+            <label for="harga">Harga (Rp)</label>
+            <input type="number" id="harga" min="1" placeholder="450000">
+            <span class="error" id="err-harga"></span>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="stok">Stok</label>
+              <input type="number" id="stok" min="0" placeholder="10">
+              <span class="error" id="err-stok"></span>
+            </div>
+            <div class="field">
+              <label for="min">Batas menipis</label>
+              <input type="number" id="min" min="1" placeholder="3">
+              <span class="error" id="err-min"></span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn" id="btnSimpan">Simpan produk</button>
+            <button type="button" class="btn alt" id="btnBatal" hidden>Batal edit</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="dlgRestock">
+    <form method="dialog" id="formRestock" novalidate>
+      <h2>Tambah stok</h2>
+      <p id="restockNama"></p>
+      <div class="field">
+        <label for="restockJumlah">Jumlah barang masuk</label>
+        <input type="number" id="restockJumlah" min="1" placeholder="5">
+        <span class="error" id="err-restock"></span>
+      </div>
+      <div class="btn-group">
+        <button type="submit" class="btn">Tambahkan</button>
+        <button type="button" class="btn alt" id="restockBatal">Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>Gudang Rakit - Tugas UAS Pemrograman Web</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

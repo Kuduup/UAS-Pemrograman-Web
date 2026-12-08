@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasir | Gudang Rakit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kasir">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Gudang Rakit</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="index.html" >Ringkasan</a>
+        <a href="produk.html" >Laci produk</a>
+        <a href="kasir.html" aria-current="page">Kasir</a>
+        <a href="riwayat.html" >Riwayat</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-intro">
+      <h1>Kasir</h1>
+      <p>Pilih produk, masukkan jumlah, lalu bayar. Stok di laci berkurang otomatis setelah transaksi tersimpan.</p>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <h2>Ambil barang</h2>
+        <form id="formItem" novalidate>
+          <div class="field">
+            <label for="pilihProduk">Produk</label>
+            <select id="pilihProduk"></select>
+            <span class="error" id="err-pilih"></span>
+          </div>
+          <div class="field">
+            <label for="qty">Jumlah</label>
+            <input type="number" id="qty" min="1" value="1">
+            <span class="error" id="err-qty"></span>
+          </div>
+          <p id="infoStok" class="kosong"></p>
+          <button type="submit" class="btn">Masukkan ke keranjang</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Keranjang</h2>
+        <div class="tabel-wrap">
+          <table>
+            <thead><tr><th>Barang</th><th class="angka">Jml</th><th class="angka">Subtotal</th><th></th></tr></thead>
+            <tbody id="isiKeranjang"></tbody>
+          </table>
+        </div>
+        <div class="total-baris"><span>Total</span><span id="totalKeranjang">Rp 0</span></div>
+        <form id="formBayar" novalidate>
+          <div class="field">
+            <label for="pembeli">Nama pembeli</label>
+            <input type="text" id="pembeli" placeholder="Nama pembeli">
+            <span class="error" id="err-pembeli"></span>
+          </div>
+          <button type="submit" class="btn">Bayar sekarang</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>Gudang Rakit - Tugas UAS Pemrograman Web</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

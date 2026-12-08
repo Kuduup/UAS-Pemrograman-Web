@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ringkasan | Gudang Rakit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Gudang Rakit</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="index.html" aria-current="page">Ringkasan</a>
+        <a href="produk.html" >Laci produk</a>
+        <a href="kasir.html" >Kasir</a>
+        <a href="riwayat.html" >Riwayat</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-intro">
+      <h1>Ringkasan gudang</h1>
+      <p>Pantau isi laci, stok yang hampir habis, dan penjualan terakhir dalam satu halaman.</p>
+    </section>
+
+    <section class="stats" aria-label="Angka ringkas" id="statistik"></section>
+
+    <div class="two-col">
+      <section class="panel">
+        <h2>Laci yang perlu diisi</h2>
+        <ul class="daftar" id="listTipis"></ul>
+        <p style="margin-top:.8rem"><a href="produk.html">Kelola stok di Laci produk</a></p>
+      </section>
+      <section class="panel">
+        <h2>Penjualan terakhir</h2>
+        <ul class="daftar" id="listJual"></ul>
+        <p style="margin-top:.8rem"><a href="kasir.html">Catat penjualan baru</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>Gudang Rakit - Tugas UAS Pemrograman Web</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
