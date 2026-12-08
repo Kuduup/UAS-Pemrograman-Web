@@ -70,6 +70,6 @@ Untuk mengembalikan ke data awal, hapus data situs (site data) lewat DevTools br
 
 ## Pembuat
 
-Nama: _isi nama kamu_
-NIM: _isi NIM kamu_
-Mata kuliah: Pemrograman Web
+Nama: Imron Rosasdi
+NIM: 241091700086
+Mata kuliah: Pemrograman Web 1
